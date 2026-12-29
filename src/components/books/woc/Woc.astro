@@ -51,16 +51,17 @@ const purchaseLinks: PurchaseLink[] = [
 				/>
 			</a>
 			<div class="py-3 text-center text-sm">
-				beautiful cover by <a
+				beautiful cover by{' '}
+				<a
 					href="https://www.tomhumberstone.com/"
-					class="text-blue-600 hover:text-blue-500">Tom Humberstone</a
+					class="text-blue-600 hover:text-blue-500"
 				>
+					Tom Humberstone
+				</a>
 			</div>
 		</div>
 		<div class="flex-grow space-y-2 pl-6">
-			<p
-				class="first-letter:float-left first-letter:pr-4 first-letter:font-serif first-letter:text-7xl first-letter:text-red-500"
-			>
+			<p class="first-letter:float-left first-letter:pr-4 first-letter:font-serif first-letter:text-7xl first-letter:text-red-500">
 				<strong>
 					Part-time comedian and full-time worrier Neil Hughes isn’t the kind of
 					person you'd expect to write a helpful book.
@@ -68,15 +69,13 @@ const purchaseLinks: PurchaseLink[] = [
 			</p>
 			<p class="italic">He's an idiot.</p>
 			<p class="text-right">
-				... at least, so his <span class="text-lg text-red-500 2xl:text-xl"
-					>Inner Critic</span
-				> constantly claims.
+				... at least, so his{' '}
+				<span class="text-lg text-red-500 2xl:text-xl">Inner Critic</span>{' '}
+				constantly claims.
 			</p>
 			<p class="py-3">
-				<BrainElectricity className="inline text-red-400" /> No wonder he lives with{
-					' '
-				}
-				<span class="text-lg text-red-500 2xl:text-xl">anxiety</span>.
+				<BrainElectricity className="inline text-red-400" /> No wonder he lives
+				with <span class="text-lg text-red-500 2xl:text-xl">anxiety</span>.
 			</p>
 			<p>
 				But during his nervous bumbling through life he somehow learned how to
@@ -88,17 +87,12 @@ const purchaseLinks: PurchaseLink[] = [
 		</div>
 	</div>
 
-	<p
-		class="first-letter:float-left first-letter:pr-4 first-letter:font-serif first-letter:text-7xl first-letter:text-red-500"
-	>
+	<p class="first-letter:float-left first-letter:pr-4 first-letter:font-serif first-letter:text-7xl first-letter:text-red-500">
 		Now he's using the power of{' '}
-
-		<span class="font-bold text-green-700">hilarious real-life stories</span>, <span
-			class="font-bold text-purple-700">inventive fantasy fiction</span
-		>
-		{' '}and{' '}
-		<span class="font-bold text-amber-700">badly-drawn graphs</span> to help others
-		to be less anxious and more happy.
+		<span class="font-bold text-green-700">hilarious real-life stories</span>,{' '}
+		<span class="font-bold text-purple-700">inventive fantasy fiction</span> and{' '}
+		<span class="font-bold text-amber-700">badly-drawn graphs</span> to help
+		others to be less anxious and more happy.
 	</p>
 	<p class="">
 		In this compelling, surprising and delightful guide to life, Neil explains
@@ -107,15 +101,9 @@ const purchaseLinks: PurchaseLink[] = [
 		beliefs, relationships, purpose, and contentment, he even considers how to
 		deal with death and the Meaning of Life itself 😨
 	</p>
-	<p
-		class="!my-6 bg-yellow-300 px-3 py-3 text-center text-lg 2xl:px-6 2xl:py-6 2xl:text-xl"
-	>
-		<GlassHalf className="inline text-yellow-600" /> And, somehow, it turns out{
-			' '
-		}
-		<span class="text-xl 2xl:text-2xl">everything</span> can be explained using{
-			' '
-		}
+	<p class="!my-6 bg-yellow-300 px-3 py-3 text-center text-lg 2xl:px-6 2xl:py-6 2xl:text-xl">
+		<GlassHalf className="inline text-yellow-600" /> And, somehow, it turns out{' '}
+		<span class="text-xl 2xl:text-2xl">everything</span> can be explained using{' '}
 		<span class="text-xl font-bold text-yellow-600 2xl:text-2xl">custard</span>…
 	</p>
 	<div>
@@ -137,10 +125,8 @@ const purchaseLinks: PurchaseLink[] = [
 			<Heart className="inline pr-4 text-3xl" /> READERS HAVE SAID...
 		</h4>
 
-		{
-			[...(sillyQuotes as QuoteData[])].map((q) => (
-				<Quote quote={q.quote} cite={q.cite} />
-			))
-		}
+		{[...(sillyQuotes as QuoteData[])].map((q) => (
+			<Quote quote={q.quote} cite={q.cite} />
+		))}
 	</div>
 </div>

@@ -23,21 +23,15 @@ const isActive =
 		class={`flex items-center gap-2 border-b-4 px-3 text-sm no-underline transition-colors lg:px-4 lg:text-base ${isActive ? 'border-yellow-400 bg-zinc-900 text-yellow-300' : 'border-transparent text-zinc-100 hover:border-zinc-600 hover:bg-zinc-900 hover:text-yellow-300'}`}
 		href={link}
 	>
-		<span
-			class="hidden h-5 w-5 shrink-0 place-items-center xl:grid [&_svg]:h-5 [&_svg]:w-5 [&>*]:col-start-1 [&>*]:row-start-1"
-		>
-			<span class="grid place-items-center group-hover:invisible"
-				><slot name="icon" /></span
-			>
-			<Pacman
-				className="invisible h-5 w-5 text-yellow-400 group-hover:visible"
-			/>
+		<span class="hidden h-5 w-5 shrink-0 place-items-center xl:grid [&_svg]:h-5 [&_svg]:w-5 [&>*]:col-start-1 [&>*]:row-start-1">
+			<span class="grid place-items-center group-hover:invisible">
+				<slot name="icon" />
+			</span>
+			<Pacman className="invisible h-5 w-5 text-yellow-400 group-hover:visible" />
 		</span>
-		<span>{text}</span></a
-	>
-	<ul
-		class="absolute top-full left-0 z-20 hidden h-auto border-t-4 border-t-yellow-400 group-focus-within:block group-hover:block"
-	>
+		<span>{text}</span>
+	</a>
+	<ul class="absolute top-full left-0 z-20 hidden h-auto border-t-4 border-t-yellow-400 group-focus-within:block group-hover:block">
 		<slot name="dropdown-items" />
 	</ul>
 </li>

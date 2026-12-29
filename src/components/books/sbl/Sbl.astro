@@ -36,8 +36,8 @@ const purchaseLinks: PurchaseLink[] = [
 
 <BookPageTitle title="The Shop Before Life">
 	<p class="">
-		<GlassEmpty className="inline text-zinc-400" /> Before being born, everyone chooses
-		who they'll be...
+		<GlassEmpty className="inline text-zinc-400" /> Before being born, everyone
+		chooses who they'll be...
 	</p>
 	<Trait />
 </BookPageTitle>
@@ -57,43 +57,47 @@ const purchaseLinks: PurchaseLink[] = [
 				/>
 			</a>
 			<div class="py-3 text-center text-sm">
-				beautiful cover by <a
+				beautiful cover by{' '}
+				<a
 					href="https://www.tomhumberstone.com/"
-					class="text-blue-600 hover:text-blue-500">Tom Humberstone</a
+					class="text-blue-600 hover:text-blue-500"
 				>
+					Tom Humberstone
+				</a>
 			</div>
 		</div>
 		<div class="flex-grow space-y-2 pl-6">
-			<p
-				class="first-letter:float-left first-letter:pr-4 first-letter:font-serif first-letter:text-7xl first-letter:text-red-500"
-			>
+			<p class="first-letter:float-left first-letter:pr-4 first-letter:font-serif first-letter:text-7xl first-letter:text-red-500">
 				After two happy centuries in the prelife, Faythe is battling the{' '}
 				<span class="font-bold">most dangerous human emotion</span>.
 			</p>
 			<p class="text-right text-lg 2xl:text-xl">
-				She's <span class="text-xl text-red-500 italic 2xl:text-2xl">bored</span
-				>.
+				She's{' '}
+				<span class="text-xl text-red-500 italic 2xl:text-2xl">bored</span>.
 			</p>
 			<p>
-				But after she accepts a once-in-a-prelifetime opportunity to become <span
-					class="text-lg font-bold text-blue-500 2xl:text-xl"
-					>Apprentice at the Shop Before Life</span
-				>, her days become dreadfully{' '}
+				But after she accepts a once-in-a-prelifetime opportunity to become{' '}
+				<span class="text-lg font-bold text-blue-500 2xl:text-xl">
+					Apprentice at the Shop Before Life
+				</span>
+				, her days become dreadfully{' '}
 				<span class="text-lg font-bold 2xl:text-xl">interesting</span>.
 			</p>
 			<p>
 				Now she helps yet-to-be-born customers plan their lives by choosing a
 				unique combination of traits from the countless options available at the
-				Shop. Will they be born on Earth as <span
-					class="font-serif text-sm font-bold small-caps"
-				>
-					MATHEMATICALLY GIFTED</span
-				>
-				? Or perhaps <span class="font-serif text-sm font-bold small-caps"
-					>EASILY IRRITATED</span
-				> or <span class="font-serif text-sm font-bold small-caps"
-					>DELIGHTED BY CATS</span
-				>
+				Shop. Will they be born on Earth as{' '}
+				<span class="font-serif text-sm font-bold small-caps">
+					MATHEMATICALLY GIFTED
+				</span>
+				? Or perhaps{' '}
+				<span class="font-serif text-sm font-bold small-caps">
+					EASILY IRRITATED
+				</span>{' '}
+				or{' '}
+				<span class="font-serif text-sm font-bold small-caps">
+					DELIGHTED BY CATS
+				</span>
 				?
 			</p>
 		</div>
@@ -102,51 +106,46 @@ const purchaseLinks: PurchaseLink[] = [
 	<Quote quote={quotes[0].quote} cite={quotes[0].cite} className="!mt-6" />
 
 	<div class="flex w-full items-center">
-		<a class="hidden md:block" href="https://www.instagram.com/sky2sart/"
-			><Image src={sblRender1} alt="The Shop Before Life" /></a
-		>
+		<a class="hidden md:block" href="https://www.instagram.com/sky2sart/">
+			<Image src={sblRender1} alt="The Shop Before Life" />
+		</a>
 		<div class="flex-grow space-y-2 pl-6">
 			<p class="!mt-6">
 				<!-- <ChatBubbleQuestion className='inline text-xl text-gray-400' /> -->
-				But Faythe has questions of her own. Like—{' '}<span
-					class="font-bold text-blue-500"
-					>what exactly is <span class="italic">in</span> these jars of magical personality
-					traits</span
-				>? And who is the mysterious Supplier who creates them?
+				But Faythe has questions of her own. Like—{' '}
+				<span class="font-bold text-blue-500">
+					what exactly is <span class="italic">in</span> these jars of magical
+					personality traits
+				</span>
+				? And who is the mysterious Supplier who creates them?
 			</p>
 			<p>
-				Unfortunately, these questions could <span
-					class="font-bold text-red-500"
-					>awaken an ancient conflict
-				</span> and perhaps even <span class="font-bold text-red-500"
-					>destroy the Shop itself</span
-				>.
-				<span class="font-bold"
-					>They should maybe mention that sort of thing during orientation.</span
-				>
+				Unfortunately, these questions could{' '}
+				<span class="font-bold text-red-500">awaken an ancient conflict</span>{' '}
+				and perhaps even{' '}
+				<span class="font-bold text-red-500">destroy the Shop itself</span>.
+				<span class="font-bold">
+					They should maybe mention that sort of thing during orientation.
+				</span>
 			</p>
 			<p>
 				Management are going to be furious, but Faythe's divine punishment must
 				wait. She's got to race to discover the secrets of the Shop—and hope the
 				answers will be enough to save it 😓
 			</p>
-			<p
-				class="!my-6 bg-yellow-300 px-3 py-3 text-center text-lg 2xl:px-6 2xl:py-6 2xl:text-xl"
-			>
+			<p class="!my-6 bg-yellow-300 px-3 py-3 text-center text-lg 2xl:px-6 2xl:py-6 2xl:text-xl">
 				<GlassHalf className="inline text-yellow-600" /> And if she fails,{' '}
 				<span class="font-bold text-red-500">
-					nobody can become themselves ever again</span
-				>
+					nobody can become themselves ever again
+				</span>
 				...
 			</p>
 		</div>
 	</div>
 
-	{
-		[...(quotes.slice(1) as QuoteData[])].map((q) => (
-			<Quote quote={q.quote} cite={q.cite} />
-		))
-	}
+	{[...(quotes.slice(1) as QuoteData[])].map((q) => (
+		<Quote quote={q.quote} cite={q.cite} />
+	))}
 
 	<BookPurchase
 		headerText="READ NOW..."
@@ -162,18 +161,16 @@ const purchaseLinks: PurchaseLink[] = [
 
 		<div class="flex flex-row items-center justify-between space-x-3">
 			<Quote quote={readerQuotes[0].quote} cite={readerQuotes[0].cite} />
-			<a class="w-1/5" href="https://www.instagram.com/sky2sart/"
-				><Image
+			<a class="w-1/5" href="https://www.instagram.com/sky2sart/">
+				<Image
 					src={sblRender2}
 					alt="some magical jars, by sky2sart"
 					class="hidden md:block"
-				/></a
-			>
+				/>
+			</a>
 		</div>
-		{
-			[...(readerQuotes.slice(1) as QuoteData[])].map((q) => (
-				<Quote quote={q.quote} cite={q.cite} />
-			))
-		}
+		{[...(readerQuotes.slice(1) as QuoteData[])].map((q) => (
+			<Quote quote={q.quote} cite={q.cite} />
+		))}
 	</div>
 </div>

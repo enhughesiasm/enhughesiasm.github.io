@@ -9,6 +9,8 @@ import BaseHTML from './BaseHTML.astro';
 		<slot name="seo" />
 	</Fragment>
 	<Header />
-	<main class="flex-grow"><slot /></main>
+	<main class="flex-grow">
+		<slot />
+	</main>
 	<Footer />
 </BaseHTML>
