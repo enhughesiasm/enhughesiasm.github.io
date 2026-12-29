@@ -1,38 +1,23 @@
 ---
 import GameDoodle from '../components/games/GameDoodle.astro';
-import PlinkissimoBanner from '../components/games/PlinkissimoBanner.astro';
 import SuppliersComplexBanner from '../components/games/SuppliersComplexBanner.astro';
 import PageHeader from '../components/shared/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeLayout from '../layouts/Home_Layout.astro';
 import { SEO } from 'astro-seo';
-
-const title = 'Games by Neil Hughes - Walking on Custard';
-const description =
-	"Games by Neil Hughes: Plinkissimo and The Supplier's Complex.";
 ---
 
 <BaseLayout>
 	<Fragment slot="seo">
 		<SEO
-			title={title}
-			description={description}
-			openGraph={{
-				basic: {
-					title,
-					type: 'website',
-					image: new URL('/plinkissimo-card.png', Astro.site).href,
-				},
-				optional: { description },
-			}}
-			twitter={{ card: 'summary_large_image' }}
+			title="Games by Neil Hughes - Walking on Custard"
+			description="Games by Neil Hughes, including The Supplier's Complex."
 		/>
 	</Fragment>
 	<HomeLayout>
 		<PageHeader title="Games" subtitle="by Neil Hughes">
 			<GameDoodle />
 		</PageHeader>
-		<PlinkissimoBanner />
 		<SuppliersComplexBanner />
 	</HomeLayout>
 </BaseLayout>

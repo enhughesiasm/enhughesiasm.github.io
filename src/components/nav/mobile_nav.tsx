@@ -7,7 +7,6 @@ import {
 	Menu,
 	MessageText,
 	MultiplePages,
-	MusicDoubleNote,
 	PeopleTag,
 	ShopFourTiles,
 	Treadmill,
@@ -91,14 +90,6 @@ export const MobileNav: React.FC<{ currentPath: string }> = ({
 							link={`${import.meta.env.BASE_URL}games`}
 						>
 							<Arcade />
-						</MobileNavItem>
-						<MobileNavItem
-							{...itemProps}
-							indent
-							text="plinkissimo"
-							link="https://walkingoncustard.com/plinkissimo/"
-						>
-							<MusicDoubleNote />
 						</MobileNavItem>
 						<MobileNavItem
 							{...itemProps}
