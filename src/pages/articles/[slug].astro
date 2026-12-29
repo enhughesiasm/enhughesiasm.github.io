@@ -109,26 +109,22 @@ const isPuttylike = post.tags.includes('puttylike');
 					<span aria-hidden="true">·</span>
 					<p>{post.estimatedReadingTime ?? 'Reading time unknown'}</p>
 					{post.categories[0] && <span aria-hidden="true">·</span>}
-					{
-						post.categories[0] && (
-							<Categories categories={[post.categories[0]]} />
-						)
-					}
+					{post.categories[0] && (
+						<Categories categories={[post.categories[0]]} />
+					)}
 				</div>
 			</header>
 
-			{
-				featured_media && (
-					<Image
-						transition:name="article-featured-image"
-						src={featured_media}
-						alt={`Featured image for ${post.title.replace(/<[^>]*>/g, '')}`}
-						width={FEATURED_WP_IMAGE_WIDTH}
-						height={FEATURED_WP_IMAGE_HEIGHT}
-						class="mb-10 w-full rounded-2xl"
-					/>
-				)
-			}
+			{featured_media && (
+				<Image
+					transition:name="article-featured-image"
+					src={featured_media}
+					alt={`Featured image for ${post.title.replace(/<[^>]*>/g, '')}`}
+					width={FEATURED_WP_IMAGE_WIDTH}
+					height={FEATURED_WP_IMAGE_HEIGHT}
+					class="mb-10 w-full rounded-2xl"
+				/>
+			)}
 			<ArticleContent post={post} />
 			<footer class="mt-12 space-y-10">
 				{isPuttylike && <PuttylikeAcknowledgement />}
@@ -139,8 +135,9 @@ const isPuttylike = post.tags.includes('puttylike');
 					<a
 						class="button-link mt-3"
 						href={`${import.meta.env.BASE_URL}mailing`}
-						>Get occasional new articles</a
 					>
+						Get occasional new articles
+					</a>
 				</div>
 				<PrevNextLinks
 					nextPost={nextPost}

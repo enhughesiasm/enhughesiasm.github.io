@@ -8,4 +8,6 @@ export interface Props {
 const { url, text, className } = Astro.props;
 ---
 
-<a href={url} class={`button-link ${className ?? ''}`}>{text}</a>
+<a href={url} class={`button-link ${className ?? ''}`}>
+	{text}
+</a>

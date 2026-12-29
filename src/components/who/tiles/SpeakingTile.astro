@@ -10,9 +10,10 @@ import LinkButton from '../../shared/LinkButton.astro';
 <div class="space-y-1 pb-3 xl:space-y-3 xl:pb-6">
 	<p class="rounded bg-emerald-100 px-6 py-2 text-center">
 		<LightBulbOn className="inline text-emerald-600" />
-		Almost <span class="text-base lg:text-lg 2xl:text-xl"
-			>{TED_TALK_VIEWS.toLocaleString()} people</span
-		>{' '}
+		Almost{' '}
+		<span class="text-base lg:text-lg 2xl:text-xl">
+			{TED_TALK_VIEWS.toLocaleString()} people
+		</span>{' '}
 		have watched Neil's{' '}
 		<a
 			href="https://bit.ly/custardTED"
@@ -20,8 +21,8 @@ import LinkButton from '../../shared/LinkButton.astro';
 			rel="noopener noreferrer"
 			class="text-blue-500 underline hover:text-blue-700"
 		>
-			surprisingly good talk</a
-		>{' '}
+			surprisingly good talk
+		</a>{' '}
 		about anxiety & custard
 	</p>
 
@@ -36,13 +37,15 @@ import LinkButton from '../../shared/LinkButton.astro';
 	</div>
 
 	<p class="px-6 py-2 text-center">
-		Neil speaks entertainingly on many topics, from <span
-			class="text-base font-bold text-blue-500 lg:text-lg 2xl:text-xl"
-			>mental health</span
-		> to <span
-			class="text-base font-bold text-purple-500 lg:text-lg 2xl:text-xl"
-			>building a satisfying career</span
-		>, and at events of all sizes, both in-person and online.
+		Neil speaks entertainingly on many topics, from{' '}
+		<span class="text-base font-bold text-blue-500 lg:text-lg 2xl:text-xl">
+			mental health
+		</span>{' '}
+		to{' '}
+		<span class="text-base font-bold text-purple-500 lg:text-lg 2xl:text-xl">
+			building a satisfying career
+		</span>
+		, and at events of all sizes, both in-person and online.
 	</p>
 
 	<p class="text-right">
