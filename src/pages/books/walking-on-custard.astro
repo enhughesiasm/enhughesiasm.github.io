@@ -1,7 +1,6 @@
 ---
 import Woc from '../../components/books/woc/Woc.astro';
 
-import wocCover from '../../assets/images/wocCover.jpg';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LayoutBook from '../../layouts/Layout_Book.astro';
 import { SEO } from 'astro-seo';
@@ -13,14 +12,10 @@ import { SEO } from 'astro-seo';
 			title={
 				'Walking on Custard - The Best Funny Book about Anxiety - Walking on Custard'
 			}
+			description="A funny guide to life with anxiety, by Neil Hughes."
 		/>
 	</Fragment>
-	<LayoutBook
-		key="walking-on-custard"
-		title="Walking on Custard & the Meaning of Life"
-		linkUrl="/books/walking-on-custard"
-		coverImg={wocCover}
-	>
+	<LayoutBook book="walking-on-custard">
 		<Woc />
 	</LayoutBook>
 </BaseLayout>

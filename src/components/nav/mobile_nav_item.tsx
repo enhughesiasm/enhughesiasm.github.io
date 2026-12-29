@@ -20,6 +20,7 @@ export const MobileNavItem: React.FC<{
 				aria-current={isActive ? 'page' : undefined}
 				className="flex min-h-11 w-full items-center gap-3 px-3 text-base no-underline"
 				href={link}
+				data-astro-reload={link.startsWith('http') || undefined}
 			>
 				<span className="mr-2 text-sm">{children}</span>
 				<span>{text}</span>

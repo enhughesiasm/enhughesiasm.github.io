@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 260">
+  <defs>
+    <radialGradient id="arcade-wall-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(390 158) scale(118 104)">
+      <stop offset="0" stop-color="#ffd58a" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#ffb648" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ffb648" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="none" stroke="#33407a" stroke-width="3" d="M236 58V-22M390 58V-22M544 58V-22M212 30H568M236 58L313 30L390 58L467 30L544 58"/>
+  <path fill="#1a234c" d="M80 58h620v30H80z"/>
+  <path fill="none" stroke="#a3b5ec" stroke-width="1.6" d="M90 58h600"/>
+  <path fill="#111839" d="M70 88h640v172H70z"/>
+  <path fill="#141c3e" d="M30 260V64h60V260z"/>
+  <path fill="#1d2754" d="M24 66h72v-8h-72zM30 58C26 34 54 30 60 8C66 30 94 34 90 58z"/>
+  <path fill="none" stroke="#a3b5ec" stroke-width="1.6" d="M60 8C66 30 94 34 90 58M90 66V260M60 8V-6"/>
+  <path fill="#0b1029" d="M50 112V92a10 10 0 0 1 20 0v20z"/>
+  <path fill="#141c3e" d="M690 260V64h60V260z"/>
+  <path fill="#1d2754" d="M684 66h72v-8h-72zM690 58C686 34 714 30 720 8C726 30 754 34 750 58z"/>
+  <path fill="none" stroke="#a3b5ec" stroke-width="1.6" d="M720 8C726 30 754 34 750 58M750 66V260M720 8V-6"/>
+  <path fill="#0b1029" d="M710 112V92a10 10 0 0 1 20 0v20z"/>
+  <path fill="#222d60" d="M90 88h600v36H90z"/>
+  <path fill="none" stroke="#7285c4" stroke-width="1.2" d="M90 88h600M90 124h600"/>
+  <g><path fill="#6b2747" d="M100 122h29v16a14.5 9 0 0 1 -29 0z"/><path fill="#7f89ad" d="M129 122h29v16a14.5 9 0 0 1 -29 0z"/><path fill="#6b2747" d="M158 122h29v16a14.5 9 0 0 1 -29 0z"/><path fill="#7f89ad" d="M187 122h29v16a14.5 9 0 0 1 -29 0z"/><path fill="#6b2747" d="M216 122h29v16a14.5 9 0 0 1 -29 0z"/><path fill="#7f89ad" d="M245 122h29v16a14.5 9 0 0 1 -29 0z"/><path fill="#6b2747" d="M274 122h29v16a14.5 9 0 0 1 -29 0z"/><path fill="#7f89ad" d="M303 122h29v16a14.5 9 0 0 1 -29 0z"/><path fill="#6b2747" d="M448 122h29v16a14.5 9 0 0 1 -29 0z"/><path fill="#7f89ad" d="M477 122h29v16a14.5 9 0 0 1 -29 0z"/><path fill="#6b2747" d="M506 122h29v16a14.5 9 0 0 1 -29 0z"/><path fill="#7f89ad" d="M535 122h29v16a14.5 9 0 0 1 -29 0z"/><path fill="#6b2747" d="M564 122h29v16a14.5 9 0 0 1 -29 0z"/><path fill="#7f89ad" d="M593 122h29v16a14.5 9 0 0 1 -29 0z"/><path fill="#6b2747" d="M622 122h29v16a14.5 9 0 0 1 -29 0z"/><path fill="#7f89ad" d="M651 122h29v16a14.5 9 0 0 1 -29 0z"/></g>
+  <path fill="#0b1029" d="M112 152h208v108H112zM460 152h208v108H460z"/>
+  <path fill="none" stroke="#1f2a57" stroke-width="2" d="M112 160h208M112 169h208M112 178h208M112 187h208M112 196h208M112 205h208M112 214h208M112 223h208M112 232h208M112 241h208M460 160h208M460 169h208M460 178h208M460 187h208M460 196h208M460 205h208M460 214h208M460 223h208M460 232h208M460 241h208"/>
+  <path fill="#1c2650" d="M338 132h104v128H338z"/>
+  <path fill="none" stroke="#1f2a58" stroke-width="1.4" d="M338 260V132h104v128"/>
+  <path fill="none" stroke="#4a5789" stroke-width="1.4" d="M112 72Q390 92 668 72"/>
+  <circle class="bulb" style="--i:0" cx="118" cy="76" r="3.6"/><circle class="bulb" style="--i:1" cx="150" cy="81" r="3.6"/><circle class="bulb" style="--i:2" cx="182" cy="76" r="3.6"/><circle class="bulb" style="--i:3" cx="214" cy="81" r="3.6"/><circle class="bulb" style="--i:4" cx="246" cy="76" r="3.6"/><circle class="bulb" style="--i:5" cx="278" cy="81" r="3.6"/><circle class="bulb" style="--i:6" cx="310" cy="76" r="3.6"/><circle class="bulb" style="--i:7" cx="342" cy="81" r="3.6"/><circle class="bulb" style="--i:8" cx="374" cy="76" r="3.6"/><circle class="bulb" style="--i:9" cx="406" cy="81" r="3.6"/><circle class="bulb" style="--i:10" cx="438" cy="76" r="3.6"/><circle class="bulb" style="--i:11" cx="470" cy="81" r="3.6"/><circle class="bulb" style="--i:12" cx="502" cy="76" r="3.6"/><circle class="bulb" style="--i:13" cx="534" cy="81" r="3.6"/><circle class="bulb" style="--i:14" cx="566" cy="76" r="3.6"/><circle class="bulb" style="--i:15" cx="598" cy="81" r="3.6"/><circle class="bulb" style="--i:16" cx="630" cy="76" r="3.6"/><circle class="bulb" style="--i:17" cx="662" cy="81" r="3.6"/>
+  <path fill="url(#arcade-wall-light)" d="M260 124h260v136H260z"/>
+</svg>

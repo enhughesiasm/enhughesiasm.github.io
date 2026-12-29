@@ -1,0 +1,18 @@
+---
+interface Props {
+	title: string;
+	subtitle?: string;
+}
+
+const { title, subtitle } = Astro.props;
+---
+
+<header transition:name="page-title" class="mb-8 flex items-center gap-4">
+	<slot />
+	<div>
+		<h1 class="font-serif text-3xl leading-tight font-bold text-balance md:text-4xl">
+			{title}
+		</h1>
+		{subtitle && <p class="mt-1 text-lg text-zinc-700">{subtitle}</p>}
+	</div>
+</header>

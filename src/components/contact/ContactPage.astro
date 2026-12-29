@@ -1,15 +1,10 @@
 ---
-import { SendMail } from 'iconoir-react';
+import PageHeader from '../shared/PageHeader.astro';
 ---
 
-<h1
-	transition:name="page-title"
-	class="rounded-2xl bg-blue-200 px-6 py-8 text-center font-serif text-3xl font-bold"
->
-	<SendMail className="inline" /> Get in contact
-</h1>
+<PageHeader title="Get in contact" />
 
-<div class="mx-auto max-w-2xl space-y-4 py-8 text-center">
+<div class="max-w-2xl space-y-4 text-lg">
 	<p>
 		<span class="font-bold text-teal-700">Email is welcome!</span> I read every
 		email and reply to as many as I can.

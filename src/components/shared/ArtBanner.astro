@@ -1,0 +1,116 @@
+---
+interface Props {
+	id: string;
+	title: string;
+	link: string;
+	theme: 'plum' | 'custard';
+}
+
+const { id, title, link, theme } = Astro.props;
+---
+
+<section class:list={['banner', theme]} aria-labelledby={id}>
+	<div class="art">
+		<slot name="art" />
+	</div>
+	<div class="content">
+		<slot name="cover" />
+		<div>
+			<h2
+				id={id}
+				class="font-serif text-2xl leading-tight font-bold text-balance md:text-3xl"
+			>
+				<a
+					class="banner-link"
+					href={link}
+					data-astro-reload={link.startsWith('http') || undefined}
+				>
+					{title}
+				</a>
+			</h2>
+			<slot />
+		</div>
+	</div>
+</section>
+
+<style>
+	.banner {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		border-radius: 1.25rem;
+		box-shadow: var(--shadow-card);
+	}
+	.plum {
+		background: linear-gradient(#54304f, #35213f);
+		color: #fff3e6;
+	}
+	.custard {
+		background: linear-gradient(#58bfd0, #b5dfe0 75%);
+		color: #123449;
+	}
+	.content {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+		padding: 1.25rem;
+	}
+	.art {
+		height: 9rem;
+	}
+	.art :global(img),
+	.art :global(svg) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.plum .art {
+		mask-image: linear-gradient(#000 60%, transparent);
+	}
+	.custard .content {
+		background: #f7d774;
+	}
+	.banner :global(.button-link) {
+		position: relative;
+	}
+	.plum :global(.button-link:not(.button-quiet)) {
+		background: #ffcf9e;
+		color: #35213f;
+	}
+	.plum :global(.button-link:not(.button-quiet):hover) {
+		background: #ffe3c7;
+	}
+	.plum :global(.button-quiet) {
+		background: #35213f;
+		color: inherit;
+		box-shadow: inset 0 0 0 1px #ffcf9e;
+	}
+	.plum :global(.button-quiet:hover) {
+		background: #54304f;
+	}
+	@media (min-width: 48rem) {
+		.content {
+			gap: 2rem;
+			width: 60%;
+			min-height: 18rem;
+			padding: 1.5rem 0 1.5rem 2.5rem;
+		}
+		.art {
+			position: absolute;
+			z-index: -1;
+			inset: 0 0 0 auto;
+			width: 56%;
+			height: auto;
+		}
+		.plum .art {
+			mask-image: linear-gradient(90deg, transparent 5%, #000 50%);
+		}
+		.custard .art {
+			width: 100%;
+		}
+		.custard .content {
+			background: none;
+		}
+	}
+</style>

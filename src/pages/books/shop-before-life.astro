@@ -1,6 +1,5 @@
 ---
 import { SEO } from 'astro-seo';
-import sblCover from '../../assets/images/sblCover.jpg';
 import Sbl from '../../components/books/sbl/Sbl.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LayoutBook from '../../layouts/Layout_Book.astro';
@@ -12,14 +11,10 @@ import LayoutBook from '../../layouts/Layout_Book.astro';
 			title={
 				'The Shop Before Life - a novel by Neil Hughes - walking on custard'
 			}
+			description="Before being born, everyone chooses who they'll be... A novel by Neil Hughes."
 		/>
 	</Fragment>
-	<LayoutBook
-		key="shop-before-life"
-		title="The Shop Before Life"
-		linkUrl="/books/shop-before-life"
-		coverImg={sblCover}
-	>
+	<LayoutBook book="shop-before-life">
 		<Sbl />
 	</LayoutBook>
 </BaseLayout>

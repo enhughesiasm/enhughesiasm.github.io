@@ -6,10 +6,7 @@ const isProd = import.meta.env.PROD;
 
 <footer class="mt-16 bg-yellow-200 text-zinc-950">
 	<div class="site-shell flex flex-col items-center gap-5 py-8 text-center sm:flex-row sm:justify-between sm:text-left">
-		<div class="">
-			&copy; Neil Hughes 2019
-			{currentYear !== 2019 ? '— ' + currentYear : ''}
-		</div>
+		<div>&copy; Neil Hughes 2019–{currentYear}</div>
 		<div class="inline-flex flex-row items-center justify-center">
 			<a
 				target="_blank"

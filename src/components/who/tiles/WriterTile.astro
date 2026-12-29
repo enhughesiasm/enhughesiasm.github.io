@@ -5,23 +5,21 @@ import BookTile from './BookTile.astro';
 import Trait from '../../books/sbl/Trait.astro';
 ---
 
-<div class="flex h-full flex-col justify-evenly space-y-3 md:space-y-6">
+<div class="flex h-full flex-col gap-4">
 	<BookTile
 		coverImg={wocCover}
 		linkUrl={`${import.meta.env.BASE_URL}books/walking-on-custard`}
 		title="Walking on Custard"
-		blurb="a funny guide to life with anxiety"
-		buttonText="find out how custard helps with anxiety"
+		blurb="A funny guide to life with anxiety"
 	/>
 	<BookTile
 		coverImg={sblCover}
 		title="The Shop Before Life"
 		linkUrl={`${import.meta.env.BASE_URL}books/shop-before-life`}
-		blurb="before being born, everyone must choose who to be"
-		buttonText="explore the Shop Before Life"
+		blurb="Before being born, everyone must choose who to be"
 	/>
-	<div class="grid grid-cols-[minmax(0,1fr)_minmax(11rem,1.4fr)] items-center gap-4">
-		<span class="text-sm leading-snug">Today the Shop is serving:</span>
+	<div class="mt-auto">
+		<p class="mb-1">Today the Shop is serving:</p>
 		<Trait />
 	</div>
 </div>

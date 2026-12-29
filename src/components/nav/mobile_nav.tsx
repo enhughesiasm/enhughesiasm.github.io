@@ -7,6 +7,7 @@ import {
 	Menu,
 	MessageText,
 	MultiplePages,
+	MusicDoubleNote,
 	PeopleTag,
 	ShopFourTiles,
 	Treadmill,
@@ -28,7 +29,7 @@ export const MobileNav: React.FC<{ currentPath: string }> = ({
 				aria-expanded={opened}
 				aria-controls="mobile-navigation"
 				aria-label={opened ? 'Close menu' : 'Open menu'}
-				className="flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-zinc-800 md:hidden"
+				className="flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-zinc-800 lg:hidden"
 				onClick={() => setOpened(!opened)}
 			>
 				{opened ? <XboxX /> : <Menu />}
@@ -37,7 +38,7 @@ export const MobileNav: React.FC<{ currentPath: string }> = ({
 				<nav
 					id="mobile-navigation"
 					aria-label="Mobile navigation"
-					className="absolute top-20 right-0 left-0 z-30 bg-zinc-950 px-4 pb-4 shadow-xl md:hidden"
+					className="absolute top-20 right-0 left-0 z-30 bg-zinc-950 px-4 pb-4 shadow-xl lg:hidden"
 				>
 					<ul className="mx-auto max-w-md py-2">
 						<MobileNavItem
@@ -90,6 +91,14 @@ export const MobileNav: React.FC<{ currentPath: string }> = ({
 							link={`${import.meta.env.BASE_URL}games`}
 						>
 							<Arcade />
+						</MobileNavItem>
+						<MobileNavItem
+							{...itemProps}
+							indent
+							text="plinkissimo"
+							link="https://walkingoncustard.com/plinkissimo/"
+						>
+							<MusicDoubleNote />
 						</MobileNavItem>
 						<MobileNavItem
 							{...itemProps}

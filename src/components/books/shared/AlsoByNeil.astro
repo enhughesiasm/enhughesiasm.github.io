@@ -1,0 +1,19 @@
+---
+import { BOOKS_BY_NEIL, type BookByNeil } from '../books';
+import Book from '../Book.astro';
+
+export interface Props {
+	exclude: BookByNeil;
+}
+
+const { exclude } = Astro.props;
+---
+
+<section aria-labelledby="also-by">
+	<h2 id="also-by" class="section-title mb-4">
+		Also by Neil Hughes
+	</h2>
+	{BOOKS_BY_NEIL.filter((book) => book !== exclude).map((book) => (
+		<Book book={book} />
+	))}
+</section>

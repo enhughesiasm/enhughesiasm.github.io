@@ -1,5 +1,6 @@
 [
 	{
+		"featured": true,
 		"quote": [
 			"I would highly recommend Neil as a humorous and inspirational speaker on anxiety and mental health.",
 			"As well as amusing our sixth form, he gave practical advice on managing emotions in a very relatable way."
@@ -30,6 +31,7 @@
 		}
 	},
 	{
+		"featured": true,
 		"quote": [
 			"Entertaining, light-hearted and truly inspirational to both staff and students.",
 			"Having worked for 17 years in mainstream education before moving to a specialist mental health provision, I can whole-heartedly recommend Neil to any school."
@@ -89,6 +91,7 @@
 		}
 	},
 	{
+		"featured": true,
 		"quote": [
 			"Neil really helped me to appreciate a lot of aspects of poor mental health but his talk was really funny too!"
 		],

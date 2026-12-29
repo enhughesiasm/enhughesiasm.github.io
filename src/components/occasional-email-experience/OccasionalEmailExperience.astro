@@ -1,20 +1,14 @@
 ---
 import { Image } from 'astro:assets';
-import { CoffeeCup, Gift, Mail, SendMail } from 'iconoir-react';
 import yayImg from '../../assets/images/mailing-list-yay.png';
+import PageHeader from '../shared/PageHeader.astro';
 import Quote from '../shared/Quote.astro';
 import LinkButton from '../shared/LinkButton.astro';
 ---
 
 <div class="space-y-10">
 	<div class="space-y-6">
-		<h2
-			transition:name="page-title"
-			class="rounded-2xl bg-violet-200 px-6 py-8 text-center font-serif text-3xl leading-tight font-bold text-zinc-900 md:text-4xl"
-		>
-			<Mail className="inline pr-4 text-2xl text-amber-600 xl:text-4xl" />
-			The Occasional Email Experience
-		</h2>
+		<PageHeader title="The Occasional Email Experience" />
 
 		<div class="grid overflow-hidden rounded-2xl bg-amber-100 md:grid-cols-[minmax(15rem,0.8fr)_1.5fr]">
 			<div class="flex flex-col items-center justify-center p-3">
@@ -25,77 +19,68 @@ import LinkButton from '../shared/LinkButton.astro';
 				</p>
 			</div>
 			<div class="space-y-5 px-6 py-7 sm:px-10">
-				<p class="text-lg first-letter:float-left first-letter:pr-2 first-letter:text-5xl first-line:small-caps xl:text-2xl xl:first-letter:text-6xl">
+				<p class="text-xl">
 					Most emails are terrible. So I aim to make my emails a{' '}
-					<strong class="text-red-500">special occasion</strong>.
+					<strong>special occasion</strong>.
 				</p>
 				<p>
-					<SendMail className="inline pr-4 text-2xl text-zinc-500 xl:text-3xl" />{' '}
 					Sign up below and I&apos;ll send you{' '}
-					<span class="font-bold text-green-600">
-						funny stories which may mildly improve your life
-					</span>
-					.
+					<strong>funny stories which may mildly improve your life</strong>.
 				</p>
 				<p>
-					<CoffeeCup className="inline pr-4 text-2xl text-zinc-500 xl:text-3xl" />
 					When a rare email arrives, grab a cup of tea and settle in to enjoy.
 				</p>
-				<p class="leading-loose">
-					<Gift className="inline pr-4 text-2xl text-zinc-500 xl:text-3xl" />
+				<p>
 					In your welcome email, I'll include the opening chapters of my books,{' '}
 					<a
 						href={`${import.meta.env.BASE_URL}books/walking-on-custard`}
-						class="text-blue-500 underline hover:text-blue-400"
+						class="text-link"
 					>
 						Walking on Custard
 					</a>{' '}
 					and{' '}
 					<a
 						href={`${import.meta.env.BASE_URL}books/shop-before-life`}
-						class="text-blue-500 underline hover:text-blue-400"
+						class="text-link"
 					>
 						The Shop Before Life
 					</a>
-					, for <strong class="text-red-500">free</strong>.
+					, for <strong>free</strong>.
 				</p>
 			</div>
 		</div>
 	</div>
 
-	<div class="mb-6 px-0 sm:px-8">
-		<Quote
-			quote={[
-				'Your emails make me howl. With laughter, I hasten to add!',
-				'I think they could be sold to a major publisher. Thank you for entertaining me.',
-			]}
-			cite={{ name: 'A long-time subscriber' }}
-		/>
-	</div>
+	<Quote
+		quote={[
+			'Your emails make me howl. With laughter, I hasten to add!',
+			'I think they could be sold to a major publisher. Thank you for entertaining me.',
+		]}
+		cite={{ name: 'A long-time subscriber' }}
+	/>
 
-	<div class="flex justify-center px-3">
+	<div>
 		<LinkButton
-			className="px-5 pt-4 pb-5 font-serif text-2xl"
+			className="px-6 text-xl"
 			url="https://eepurl.com/gB3e8P"
 			text="Click here to sign up!"
 		/>
 	</div>
 
-	<div class="space-y-3 rounded-2xl bg-violet-100 px-6 py-6 sm:px-10 md:space-y-6">
-		<ul class="space-y-4">
+	<div class="rounded-2xl bg-violet-100 p-6 md:p-8">
+		<ul class="list-disc space-y-3 pl-5">
 			<li>
-				👉 You can expect to receive an email newsletter from me ‘occasionally’;
-				in practice, this means roughly every few weeks to every few months.
+				You can expect to receive an email newsletter from me ‘occasionally’; in
+				practice, this means roughly every few weeks to every few months.
 			</li>
 			<li>
-				✍️ The content of these emails can be quite varied, but they tend to be
+				The content of these emails can be quite varied, but they tend to be
 				mainly humorous or thought-provoking stories, along with roundups of
 				links to interesting things I've found, and articles I've written
 				recently.
 			</li>
 			<li>
-				❗ I don't store any of your data myself: at the time of writing I am
-				using{' '}
+				I don't store any of your data myself: at the time of writing I am using{' '}
 				<a href="https://mailchimp.com" class="text-link">
 					{' '}
 					Mailchimp
@@ -104,7 +89,7 @@ import LinkButton from '../shared/LinkButton.astro';
 				provide on my behalf.
 			</li>
 			<li>
-				🥳 Naturally, <strong> you can unsubscribe at any time</strong>—an
+				Naturally, <strong>you can unsubscribe at any time</strong>—an
 				unsubscribe link is provided in every email.
 			</li>
 		</ul>
