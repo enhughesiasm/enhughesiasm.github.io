@@ -1,43 +1,71 @@
 ---
-export interface Props {
-	coverImg: any;
-	linkUrl: string;
-	title: string;
-	blurb: string;
-	sampleUrl?: string;
-	buttonText: string;
-}
 import { Image } from 'astro:assets';
-const { coverImg, linkUrl, title, blurb, sampleUrl, buttonText } = Astro.props;
+import sblCover from '../../assets/images/sblCover.jpg';
+import shop from '../../assets/images/sbl/shop.jpg';
+import wocCover from '../../assets/images/wocCover.jpg';
+import ArtBanner from '../shared/ArtBanner.astro';
+import CustardScene from './CustardScene.astro';
+import type { BookByNeil } from './books';
+
+export interface Props {
+	book: BookByNeil;
+	sampleUrl?: string;
+}
+
+const { book, sampleUrl } = Astro.props;
+
+const { title, blurb, buttonText, cover } = {
+	'walking-on-custard': {
+		title: 'Walking on Custard',
+		blurb: 'a funny guide to life with anxiety',
+		buttonText: 'find out how custard helps with anxiety',
+		cover: wocCover,
+	},
+	'shop-before-life': {
+		title: 'The Shop Before Life',
+		blurb: 'before being born, each person must choose who to become',
+		buttonText: 'explore the Shop Before Life',
+		cover: sblCover,
+	},
+}[book];
+const link = `${import.meta.env.BASE_URL}books/${book}`;
 ---
 
-<article class="mt-6 flex items-center justify-center overflow-hidden rounded-2xl bg-amber-100 pr-4 shadow-sm ring-1 ring-amber-200 sm:pr-6 lg:pr-10">
-	{coverImg && (
-		<figure class="w-[25%] lg:w-[30%]">
-			<a href={linkUrl}>
-				<Image class="rounded-l-3xl" src={coverImg} alt={title} />
+<ArtBanner
+	id={book}
+	title={title}
+	link={link}
+	theme={book === 'walking-on-custard' ? 'custard' : 'plum'}
+>
+	<Fragment slot="art">
+		{book === 'walking-on-custard' ? (
+			<CustardScene />
+		) : (
+			<Image
+				src={shop}
+				alt=""
+				widths={[600, 1000]}
+				sizes="(min-width: 48rem) 47rem, 100vw"
+				style="object-position: 50% 53%"
+			/>
+		)}
+	</Fragment>
+	<Image
+		slot="cover"
+		class="w-28 shrink-0 rounded-md shadow-lg md:w-40"
+		src={cover}
+		alt={`${title} - Book Cover`}
+		width={400}
+	/>
+	<p class="mt-2 max-w-xs text-lg leading-snug">{blurb}</p>
+	<div class="mt-4 flex flex-wrap gap-2">
+		<a href={link} class="button-link">
+			{buttonText}
+		</a>
+		{sampleUrl && (
+			<a href={sampleUrl} class="button-link button-quiet">
+				read a sample
 			</a>
-		</figure>
-	)}
-	<div class="flex flex-grow flex-col px-6 py-3">
-		<h3 class="font-serif text-xl leading-tight font-bold sm:text-2xl">
-			<a class="hover:text-teal-800" href={linkUrl}>
-				{title}
-			</a>
-		</h3>
-		<p class="py-3">{blurb}</p>
-		<div class="flex flex-wrap justify-end gap-2">
-			<a href={linkUrl} class="button-link">
-				{buttonText}
-			</a>
-			{sampleUrl && (
-				<a
-					href={sampleUrl}
-					class="button-link !bg-white !text-teal-900 ring-1 ring-teal-700 hover:!bg-teal-50"
-				>
-					read a sample
-				</a>
-			)}
-		</div>
+		)}
 	</div>
-</article>
+</ArtBanner>

@@ -1,72 +1,79 @@
 ---
-import {
-	BookStack,
-	Dollar,
-	FavouriteBook,
-	OpenBook,
-	Thunderstorm,
-	WarningCircle,
-} from 'iconoir-react';
-
-export type PurchaseLink = {
-	displayName: string;
-	purchaseUrl: string;
-	icon: 'FavouriteBook' | 'Book' | 'Dollar' | 'Thunderstorm';
-	tooltip?: string;
-};
+import { BookStack, OpenBook } from 'iconoir-react';
 
 export type Props = {
-	title: string;
-	headerText: string;
-	links: PurchaseLink[];
+	isbn10: string;
+	isbn13: string;
 	sampleUrl: string;
 };
 
-const { headerText, links, sampleUrl } = Astro.props;
+const { isbn10, isbn13, sampleUrl } = Astro.props;
+
+const shops = [
+	{
+		name: 'Amazon UK',
+		country: 'UK',
+		url: `https://www.amazon.co.uk/dp/${isbn10}?tag=walkoncust-21`,
+	},
+	{
+		name: 'Amazon US',
+		country: 'US',
+		url: `https://www.amazon.com/dp/${isbn10}?tag=walkoncust-20`,
+	},
+	{
+		name: 'Waterstones',
+		country: 'UK',
+		url: `https://www.waterstones.com/book/${isbn13}`,
+	},
+	{
+		name: 'Barnes & Noble',
+		country: 'US',
+		url: `https://www.barnesandnoble.com/w/?ean=${isbn13}`,
+	},
+];
 ---
 
-<div class="flex flex-col bg-red-100">
-	<div class="w-full bg-red-400 py-2 text-center text-white">{headerText}</div>
-	<div class="flex flex-col items-center justify-center space-y-2 py-3">
-		{links.map((l) => (
+<section aria-labelledby="read-now" class="rounded-2xl bg-amber-100 p-6 md:p-8">
+	<h2 id="read-now" class="section-title">
+		Read now...
+	</h2>
+	<div class="mt-4 flex flex-wrap gap-3">
+		{shops.map((shop) => (
 			<a
-				href={l.purchaseUrl}
-				data-tooltip={l.tooltip}
+				href={shop.url}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="inline-flex items-center rounded-xl px-4 py-2 text-lg text-white odd:bg-green-500 even:bg-blue-500 hover:scale-[1.07] hover:odd:bg-green-400 hover:even:bg-blue-400"
+				class="button-link gap-2"
+				data-shop-country={shop.country}
 			>
-				<>
-					<span class="mr-2 text-sm">
-						{l.icon === 'FavouriteBook' && <FavouriteBook />}
-						{l.icon === 'Book' && <BookStack />}
-						{l.icon === 'Dollar' && <Dollar />}
-						{l.icon === 'Thunderstorm' && <Thunderstorm />}
-					</span>
-					<span>
-						I want <span class="">{l.displayName}</span>!
-					</span>
-				</>
+				<BookStack /> I want it from {shop.name}!
 			</a>
 		))}
 		<a
 			href={sampleUrl}
-			data-tooltip={'Free sample PDF'}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="inline-flex items-center rounded-xl bg-amber-200 px-4 py-1 text-base text-zinc-700 hover:scale-[1.07] hover:bg-amber-300"
+			class="button-link button-quiet gap-2"
 		>
-			<>
-				<OpenBook className="mr-2 inline" />
-				<span>I want to read a FREE sample!</span>
-			</>
+			<OpenBook /> I want to read a FREE sample!
 		</a>
 	</div>
-
-	<p class="my-3 text-center text-sm text-gray-500 italic">
-		<WarningCircle className="inline" /> These are{' '}
-		<strong>affiliate links</strong>—as an Amazon Associate I earn from
-		qualifying purchases.
+	<p class="mt-4 text-sm text-zinc-600">
+		The Amazon links are <strong>affiliate links</strong>—as an Amazon Associate
+		I earn from qualifying purchases.
 	</p>
-	<div class="flex flex-col items-center justify-center space-y-2 py-3"></div>
-</div>
+</section>
+
+<script>
+	// Best guess from the time zone. Anyone elsewhere sees every shop
+	document.addEventListener('astro:page-load', () => {
+		const { timeZone } = Intl.DateTimeFormat().resolvedOptions();
+		const isUK = timeZone === 'Europe/London';
+		const isUS = timeZone.startsWith('America/');
+		if (!isUK && !isUS) return;
+
+		document
+			.querySelectorAll(`[data-shop-country="${isUK ? 'US' : 'UK'}"]`)
+			.forEach((link) => link.remove());
+	});
+</script>

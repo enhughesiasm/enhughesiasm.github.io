@@ -1,48 +1,34 @@
-import { EmojiThinkLeft, OnePointCircle, WarningHexagon } from 'iconoir-react';
-import { Suspense, useEffect, useState } from 'react';
+import { EmojiThinkLeft, WarningHexagon } from 'iconoir-react';
+import { useEffect, useState } from 'react';
 import worries from '../../../data/worries.json';
 import worryLevels from '../../../data/worry_levels.json';
+
+const pick = (options: string[]) =>
+	options[Math.floor(Math.random() * options.length)];
 
 export const CurrentWorry = () => {
 	const [level, setLevel] = useState<string | undefined>();
 	const [worry, setWorry] = useState<string | undefined>();
 
 	useEffect(() => {
-		setLevel(worryLevels[Math.floor(Math.random() * worryLevels.length)]);
-		setWorry(worries[Math.floor(Math.random() * worries.length)]);
+		setLevel(pick(worryLevels));
+		setWorry(pick(worries));
 	}, []);
 
-	// const level = worryLevels[Math.floor(Math.random() * worryLevels.length)];
-	// const worry = worries[Math.floor(Math.random() * worries.length)];
-
 	return (
-		<Suspense
-			fallback={
-				<span>
-					<OnePointCircle className="inline animate-spin" />
-				</span>
-			}
-		>
-			<div className="grid animate-fade-once grid-cols-2 gap-x-2 gap-y-3 rounded bg-red-100 px-3 py-2">
-				<div className="mr-3 flex items-center justify-end text-right">
-					<strong>current concern level: </strong>
-				</div>
-				<div className="flex items-center rounded bg-red-200 px-3 text-sm">
-					<div>
-						<EmojiThinkLeft className="float-left mr-3" />
-					</div>
-					<span>{level}</span>
-				</div>
-				<div className="mr-3 flex items-center justify-end">
-					<strong>cause: </strong>
-				</div>
-				<div className="flex items-center rounded bg-red-200 px-3 text-sm">
-					<div>
-						<WarningHexagon className="float-left mr-3" />
-					</div>
-					<span>{worry}</span>
-				</div>
+		<dl className="grid min-h-20 grid-cols-2 gap-3 rounded-lg bg-white/60 px-4 py-2">
+			<div>
+				<dt className="text-sm">Concern level</dt>
+				<dd className="flex items-center gap-2 leading-tight font-bold">
+					<EmojiThinkLeft className="shrink-0" /> {level}
+				</dd>
 			</div>
-		</Suspense>
+			<div>
+				<dt className="text-sm">Cause</dt>
+				<dd className="flex items-center gap-2 leading-tight font-bold">
+					<WarningHexagon className="shrink-0" /> {worry}
+				</dd>
+			</div>
+		</dl>
 	);
 };

@@ -6,29 +6,18 @@ import worryTimeGraph from '../../../assets/images/worry_time.png';
 import LinkButton from '../../shared/LinkButton.astro';
 ---
 
-<div class="space-y-3 pb-6 md:space-y-6">
+<div class="flex h-full flex-col gap-3">
 	<CurrentWorry client:load />
-
-	<div>
-		<Image
-			src={worryTimeGraph}
-			alt="A graph of worry over time"
-			class="m-auto w-[50%] xl:w-full"
-		/>
-		<p class="text-center">
-			Neil lived with{' '}
-			<span class="text-base font-bold text-red-700 xl:text-xl">
-				terrible anxiety
-			</span>{' '}
-			for years.
-			<br /> But now he{' '}
-			<span class="text-base font-bold text-blue-700 xl:text-xl">
-				worries less
-			</span>
-			.
-		</p>
-	</div>
-	<p class="text-right">
+	<Image
+		src={worryTimeGraph}
+		alt="A hand-drawn graph of worry over time: it climbs to a big peak, then drops"
+		class="mx-auto w-3/5"
+	/>
+	<p>
+		I lived with <strong>terrible anxiety</strong> for years. But now I{' '}
+		<strong>worry less</strong>.
+	</p>
+	<p class="mt-auto">
 		<LinkButton
 			text="discover how to deal with anxiety"
 			url={`${import.meta.env.BASE_URL}anxiety`}

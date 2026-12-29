@@ -7,6 +7,7 @@ import {
 	Mail,
 	MessageText,
 	MultiplePages,
+	MusicDoubleNote,
 	PeopleTag,
 	ShopFourTiles,
 	Treadmill,
@@ -18,7 +19,7 @@ import { MobileNav } from './mobile_nav';
 
 <MobileNav currentPath={Astro.url.pathname} client:load />
 
-<nav aria-label="Main navigation" class="hidden self-stretch md:flex">
+<nav aria-label="Main navigation" class="hidden self-stretch lg:flex">
 	<ul class="flex items-stretch">
 		<NavItem text="home" link={`${import.meta.env.BASE_URL}`}>
 			<PeopleTag slot="icon" />
@@ -46,13 +47,15 @@ import { MobileNav } from './mobile_nav';
 				</DropdownItem>
 			</Fragment>
 		</NavItem>
-		<NavItem
-			text="games"
-			link={`${import.meta.env.BASE_URL}games`}
-			className="hidden xl:flex"
-		>
+		<NavItem text="games" link={`${import.meta.env.BASE_URL}games`}>
 			<Arcade slot="icon" />
 			<Fragment slot="dropdown-items">
+				<DropdownItem
+					text="Plinkissimo"
+					link="https://walkingoncustard.com/plinkissimo/"
+				>
+					<MusicDoubleNote slot="icon" />
+				</DropdownItem>
 				<DropdownItem
 					text="The Supplier's Complex"
 					link="https://walkingoncustard.com/complex"
@@ -61,11 +64,7 @@ import { MobileNav } from './mobile_nav';
 				</DropdownItem>
 			</Fragment>
 		</NavItem>
-		<NavItem
-			text="speaking"
-			link={`${import.meta.env.BASE_URL}speaking`}
-			className="hidden lg:flex"
-		>
+		<NavItem text="speaking" link={`${import.meta.env.BASE_URL}speaking`}>
 			<ChatBubble slot="icon" />
 		</NavItem>
 		<NavItem

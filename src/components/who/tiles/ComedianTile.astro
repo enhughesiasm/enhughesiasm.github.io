@@ -1,26 +1,13 @@
 ---
-import { Image } from 'astro:assets';
-import micImage from '../../../assets/images/speaking/microphone.jpg';
-
 import LinkButton from '../../shared/LinkButton.astro';
 ---
 
-<article>
-	<p>
-		😁 as well as{' '}
-		<span class="text-base text-red-500 lg:text-lg 2xl:text-xl">
-			performing his own standup
-		</span>
-		, Neil is available as a comedy consultant to{' '}
-		<strong class="text-base text-blue-500 lg:text-lg 2xl:text-xl">
-			help add jokes to your speech
-		</strong>
-	</p>
-	<Image src={micImage} alt="A microphone" class="my-3 rounded" />
-	<p class="pt-3 text-right">
-		<LinkButton
-			text="get help writing a speech"
-			url={`${import.meta.env.BASE_URL}humour-consultant`}
-		/>
-	</p>
-</article>
+<p>
+	As well as performing my own standup, I can help you add jokes to your speech.
+</p>
+<p class="mt-4">
+	<LinkButton
+		text="get help writing a speech"
+		url={`${import.meta.env.BASE_URL}humour-consultant`}
+	/>
+</p>

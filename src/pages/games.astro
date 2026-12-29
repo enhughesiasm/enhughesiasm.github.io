@@ -1,34 +1,38 @@
 ---
-import shelves from '../assets/images/sbl/shelves.jpg';
-import Book from '../components/books/Book.astro';
-import { Pacman } from 'iconoir-react';
+import GameDoodle from '../components/games/GameDoodle.astro';
+import PlinkissimoBanner from '../components/games/PlinkissimoBanner.astro';
+import SuppliersComplexBanner from '../components/games/SuppliersComplexBanner.astro';
+import PageHeader from '../components/shared/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LayoutPage from '../layouts/Layout_Page.astro';
+import HomeLayout from '../layouts/Home_Layout.astro';
 import { SEO } from 'astro-seo';
+
+const title = 'Games by Neil Hughes - Walking on Custard';
+const description =
+	"Games by Neil Hughes: Plinkissimo and The Supplier's Complex.";
 ---
 
 <BaseLayout>
 	<Fragment slot="seo">
-		<SEO title={'Games by Neil Hughes - Walking on Custard'} />
+		<SEO
+			title={title}
+			description={description}
+			openGraph={{
+				basic: {
+					title,
+					type: 'website',
+					image: new URL('/plinkissimo-card.png', Astro.site).href,
+				},
+				optional: { description },
+			}}
+			twitter={{ card: 'summary_large_image' }}
+		/>
 	</Fragment>
-	<LayoutPage>
-		<header
-			transition:name="page-title"
-			class="rounded-2xl bg-teal-200 px-6 py-8 text-center font-serif text-zinc-900"
-		>
-			<div class="inline-flex items-center text-3xl font-bold">
-				<Pacman className="inline pr-4" /> Games
-			</div>
-			<div class="text-zinc-700">by Neil Hughes</div>
-		</header>
-		<div class="mt-8">
-			<Book
-				coverImg={shelves}
-				linkUrl="https://walkingoncustard.com/complex"
-				title="The Supplier's Complex"
-				blurb="A relaxing, addictive idle game. Create magical jars of human traits to supply the Shop Before Life."
-				buttonText="begin your adventure"
-			/>
-		</div>
-	</LayoutPage>
+	<HomeLayout>
+		<PageHeader title="Games" subtitle="by Neil Hughes">
+			<GameDoodle />
+		</PageHeader>
+		<PlinkissimoBanner />
+		<SuppliersComplexBanner />
+	</HomeLayout>
 </BaseLayout>

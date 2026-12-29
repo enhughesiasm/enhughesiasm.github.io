@@ -1,67 +1,48 @@
----
-import { ChatBubbleXmark, Check } from 'iconoir-react';
----
-
-<div class="space-y-3 pb-6 pl-3 font-code text-xl text-white uppercase md:space-y-6">
-	<div>
-		&gt; <span class="text-red-500">NEIL</span> has been developing{' '}
-		<span class="text-blue-500">SOFTWARE</span> since the{' '}
-		<span class="text-2xl text-yellow-500">1980s</span>
-	</div>
-
-	<div>
-		&gt; when he would excitedly type{' '}
-		<span class="text-orange-500">PROGRAMS</span>
-	</div>
-	<div>
-		&gt; from magazines into a{' '}
-		<span class="bg-gradient-to-r from-red-500 to-purple-500 bg-clip-text">
-			ZX SPECTRUM +2
-		</span>
-	</div>
-	<div class="text-red-500">&gt; SYNTAX ERROR</div>
-	<div>
-		$ <span class="animate-cursor-blink text-xl font-bold">|</span>
-	</div>
-
-	<hr />
-
-	<div class="lowercase">$ ls recent-projects</div>
-	<div class="text-green-500">
-		<Check className="inline" /> PROJECTS FOUND:
-	</div>
-	<ul>
-		<li class="pl-6">
-			&gt;{' '}
+<article class="rounded-2xl bg-black p-6 font-code text-xl leading-snug text-white">
+	<h3 class="sr-only">Coding</h3>
+	<p class="uppercase">
+		&gt; I've been writing <span class="text-blue-400">software</span> since the{' '}
+		<span class="text-yellow-400">1980s</span>, when I'd excitedly type{' '}
+		<span class="text-orange-400">programs</span> from magazines into a{' '}
+		<span class="text-fuchsia-400">ZX Spectrum +2</span>
+	</p>
+	<p class="mt-3 text-red-400 uppercase">&gt; Syntax error</p>
+	<p class="mt-5">$ ls recent-projects</p>
+	<ul class="pl-4 text-green-400 uppercase">
+		<li>
 			<a
-				class="inline-block text-green-400 underline hover:text-amber-400"
-				href={`https://walkingoncustard.com/complex`}
+				class="underline hover:text-amber-400"
+				href="https://walkingoncustard.com/plinkissimo/"
+				data-astro-reload
 			>
-				The Supplier&apos;s Complex
+				Plinkissimo
 			</a>
 		</li>
-		<li class="pl-6">
-			&gt;{' '}
+		<li>
 			<a
-				class="inline-block text-green-400 underline hover:text-amber-400"
-				href="https://ourpomona.org"
+				class="underline hover:text-amber-400"
+				href="https://walkingoncustard.com/complex"
+				data-astro-reload
 			>
+				The Supplier's Complex
+			</a>
+		</li>
+		<li>
+			<a class="underline hover:text-amber-400" href="https://ourpomona.org">
 				Our Pomona
 			</a>
 		</li>
-		<li class="pl-6">
-			&gt;{' '}
+		<li>
 			<a
-				class="inline-block text-green-400 underline hover:text-amber-400"
-				href={`https://walkingoncustard.com/q`}
+				class="underline hover:text-amber-400"
+				href="https://walkingoncustard.com/q"
+				data-astro-reload
 			>
 				Interactive Live Quiz
 			</a>
 		</li>
 	</ul>
-	<hr />
-	<div class="text-red-500">
-		<ChatBubbleXmark className="inline" /> Neil is not currently available for
-		coding work
-	</div>
-</div>
+	<p class="mt-5">
+		$ <span class="animate-cursor-blink font-bold">|</span>
+	</p>
+</article>

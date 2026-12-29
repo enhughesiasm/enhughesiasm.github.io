@@ -1,4 +1,5 @@
 ---
+import PlinkissimoBanner from '../games/PlinkissimoBanner.astro';
 import WhoHero from './neil/WhoHero.astro';
 import AnxietyTile from './tiles/AnxietyTile.astro';
 import CodingTile from './tiles/CodingTile.astro';
@@ -6,108 +7,69 @@ import ComedianTile from './tiles/ComedianTile.astro';
 import PhysicistTile from './tiles/PhysicistTile.astro';
 import ReceivingEmailsTile from './tiles/ReceivingEmailsTile.astro';
 import SpeakingTile from './tiles/SpeakingTile.astro';
-import TodoTile from './tiles/TodoTile.astro';
 import TwoTruthsTile from './tiles/TwoTruthsTile.astro';
 import WhoTile from './tiles/WhoTile.astro';
 import WriterTile from './tiles/WriterTile.astro';
+
+const base = import.meta.env.BASE_URL;
 ---
 
-<div class="grid gap-10 md:gap-14">
+<div class="grid gap-10">
 	<WhoHero />
 
 	<section aria-labelledby="main-things">
-		<div class="mb-6">
-			<h2 id="main-things" class="eyebrow">
-				The main things
-			</h2>
-		</div>
-		<div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
-			<WhoTile
-				title="worrying"
-				bgColor="bg-red-200"
-				link={`${import.meta.env.BASE_URL}anxiety`}
-				gradientStartHex="#fca5a5"
-				gradientEndHex="#fee2e2"
-			>
-				<AnxietyTile />
-			</WhoTile>
-			<WhoTile
-				title="writing"
-				bgColor="bg-lime-200"
-				link={`${import.meta.env.BASE_URL}books`}
-				gradientStartHex="#bef264"
-				gradientEndHex="#ecfccb"
-			>
+		<h2 id="main-things" class="section-title mb-4">
+			The main things
+		</h2>
+		<div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+			<WhoTile title="writing" tint="bg-lime-100" link={`${base}books`}>
 				<WriterTile />
 			</WhoTile>
-			<WhoTile
-				title="speaking"
-				bgColor="bg-emerald-200"
-				link={`${import.meta.env.BASE_URL}speaking`}
-				gradientStartHex="#6ee7b7"
-				gradientEndHex="#d1fae5"
-			>
+			<WhoTile title="speaking" tint="bg-emerald-100" link={`${base}speaking`}>
 				<SpeakingTile />
+			</WhoTile>
+			<WhoTile title="worrying" tint="bg-red-100" link={`${base}anxiety`}>
+				<AnxietyTile />
 			</WhoTile>
 		</div>
 	</section>
 
-	<section aria-labelledby="also-currently">
-		<div class="mb-6">
-			<h2 id="also-currently" class="eyebrow">
-				Also currently
-			</h2>
-		</div>
-		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-			<WhoTile
-				title="coding"
-				bgColor="bg-black"
-				link={`${import.meta.env.BASE_URL}games`}
-				titleColor="text-white"
-			>
-				<CodingTile />
+	<PlinkissimoBanner compact />
+
+	<section aria-labelledby="odds-and-ends">
+		<h2 id="odds-and-ends" class="section-title mb-4">
+			Odds and ends
+		</h2>
+		<div class="odds">
+			<CodingTile />
+			<WhoTile title="receiving friendly emails">
+				<ReceivingEmailsTile />
 			</WhoTile>
-			<WhoTile
-				title="helping people be funny"
-				bgColor="bg-teal-200"
-				link={`${import.meta.env.BASE_URL}comedy`}
-				gradientStartHex="#5eead4"
-				gradientEndHex="#ccfbf1"
-			>
-				<ComedianTile />
+			<WhoTile title="telling two truths & a lie" tint="bg-amber-100">
+				<TwoTruthsTile />
 			</WhoTile>
-			<WhoTile
-				title="misusing his education"
-				bgColor="bg-purple-200"
-				gradientStartHex="#d8b4fe"
-				gradientEndHex="#f3e8ff"
-			>
+			<WhoTile title="misusing my education" tint="bg-purple-100">
 				<PhysicistTile />
 			</WhoTile>
 			<WhoTile
-				title="telling two truths & a lie"
-				bgColor="bg-amber-200"
-				gradientStartHex="#fcd34d"
-				gradientEndHex="#fef3c7"
+				title="helping people be funny"
+				tint="bg-teal-100"
+				link={`${base}comedy`}
 			>
-				<TwoTruthsTile />
-			</WhoTile>
-			<WhoTile
-				title="TODO"
-				bgColor="bg-white"
-				gradientStartHex="#fef9c3"
-				gradientEndHex="#fefce8"
-			>
-				<TodoTile />
-			</WhoTile>
-			<WhoTile
-				title="receiving friendly emails"
-				bgColor="bg-rose-200"
-				gradientStartHex="#fda4af"
-				gradientEndHex="#ffe4e6"
-			>
-				<ReceivingEmailsTile />
+				<ComedianTile />
 			</WhoTile>
 		</div>
 	</section>
 </div>
+
+<style>
+	.odds {
+		columns: 19rem 3;
+		column-gap: 1.25rem;
+	}
+	.odds > :global(*) {
+		height: auto;
+		margin-bottom: 1.25rem;
+		break-inside: avoid;
+	}
+</style>

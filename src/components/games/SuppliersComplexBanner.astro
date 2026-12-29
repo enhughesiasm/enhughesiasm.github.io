@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import shelves from '../../assets/images/sbl/shelves.jpg';
+import ArtBanner from '../shared/ArtBanner.astro';
+
+const link = 'https://walkingoncustard.com/complex';
+---
+
+<ArtBanner id="complex" title="The Supplier's Complex" link={link} theme="plum">
+	<Image
+		slot="art"
+		src={shelves}
+		alt=""
+		widths={[600, 1000]}
+		sizes="(min-width: 48rem) 47rem, 100vw"
+		style="object-position: 50% 54%"
+	/>
+	<p class="mt-3 max-w-sm text-lg leading-snug">
+		A game about making human traits for a magical shop everyone visits before
+		being born.
+	</p>
+	<a class="button-link mt-5" href={link} data-astro-reload>
+		begin your adventure
+	</a>
+</ArtBanner>

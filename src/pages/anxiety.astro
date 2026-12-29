@@ -3,19 +3,21 @@ import { SEO } from 'astro-seo';
 import { Archery } from 'iconoir-react';
 import AnxietyResources from '../components/anxiety/AnxietyResources.astro';
 import AnxietyStory from '../components/anxiety/AnxietyStory.astro';
+import PageHeader from '../components/shared/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout>
 	<Fragment slot="seo">
-		<SEO title={'Anxiety Resources - by Neil Hughes - Walking on Custard'} />
+		<SEO
+			title="Anxiety Resources - by Neil Hughes - Walking on Custard"
+			description="Things I learned while worrying about everything: stories and articles about living with anxiety, by Neil Hughes."
+		/>
 	</Fragment>
-	<div class="site-shell mt-10 md:mt-16">
-		<header class="mx-auto mb-10 max-w-4xl rounded-2xl bg-red-200 px-6 py-8 text-center">
-			<h1 class="font-serif text-3xl leading-tight font-bold text-zinc-900 md:text-4xl">
-				Things I learned while worrying about everything
-			</h1>
-		</header>
+	<div class="site-shell mt-6 md:mt-8">
+		<div class="mx-auto max-w-3xl">
+			<PageHeader title="Things I learned while worrying about everything" />
+		</div>
 		<div class="mx-auto max-w-3xl">
 			<AnxietyStory />
 		</div>

@@ -3,188 +3,116 @@ import { TED_TALK_VIEWS } from '../../data/definitions';
 import { Image } from 'astro:assets';
 import otmImage from '../../assets/images/neil_hughes_stage.jpg';
 import ebrdImage from '../../assets/images/speaking/ebrd.jpg';
-import tedImage from '../../assets/images/speaking/ted_speak.jpg';
-import { Heart, MultiBubble, Youtube, Walking } from 'iconoir-react';
 import YouTubeEmbed from '../shared/YouTubeEmbed.astro';
 import quotes_highlighted from '../../data/speaking/speaking_quotes_highlighted.json';
 import quotes_businesses from '../../data/speaking/speaking_quotes_businesses.json';
 import quotes_schools from '../../data/speaking/speaking_quotes_schools.json';
+import PageHeader from '../shared/PageHeader.astro';
 import Quote from '../shared/Quote.astro';
+import Quotes from '../shared/Quotes.astro';
+
+const base = import.meta.env.BASE_URL;
 ---
 
-<div class="space-y-10 md:space-y-14">
-	<section class="space-y-6">
-		<div
-			transition:name="page-title"
-			class="rounded-2xl bg-amber-200 px-6 py-8 text-center font-serif text-3xl leading-tight font-bold text-balance text-zinc-900 md:text-4xl"
-		>
-			🎤 I've been public speaking for{' '}
-			<span class="text-3xl font-bold text-red-700 2xl:text-3xl">
-				over twenty years
-			</span>
-			.
-		</div>
+<PageHeader title="I've been public speaking for over twenty years." />
+
+<div class="space-y-12">
+	<section class="grid items-center gap-6 md:grid-cols-2 md:gap-8">
 		<Image
 			src={otmImage}
 			alt="Neil Hughes on stage"
-			class="mx-auto w-full max-w-xl rounded-2xl"
+			class="w-full rounded-2xl"
+			width={900}
 		/>
-
-		<div class="mx-auto max-w-3xl text-lg leading-relaxed font-bold md:text-xl">
-			Sometimes I talk about{' '}
-			<a
-				href="https://bit.ly/custardTED"
-				class="text-xl text-blue-700 underline hover:text-blue-500"
-			>
-				anxiety & mental health
+		<div class="space-y-4">
+			<p class="text-xl leading-normal">
+				Sometimes I talk about{' '}
+				<a href="https://bit.ly/custardTED" class="text-link">
+					anxiety & mental health
+				</a>
+				. Other times I share about{' '}
+				<a href="https://puttylike.com" class="text-link">
+					building a satisfying career
+				</a>
+				. And occasionally I just tell jokes.
+			</p>
+			<p>
+				I've performed for audiences ranging from two people to two thousand,
+				and at all sorts of events—including festivals, school assemblies, staff
+				training days, university lectures, conference keynotes, and more.
+			</p>
+			<a href={`${base}contact`} class="button-link">
+				click here to enquire about availability
 			</a>
-			. Other times I share about{' '}
-			<a
-				href="https://puttylike.com"
-				class="text-xl text-blue-700 underline hover:text-blue-500"
-			>
-				building a satisfying career
-			</a>
-			. And occasionally I just tell jokes.
 		</div>
-		<p class="mx-auto max-w-3xl">
-			I've performed for audiences ranging from{' '}
-			<strong class="text-lg">two people</strong> to{' '}
-			<strong class="text-lg">two thousand</strong>, and at{' '}
-			<span class="">all sorts of events</span>—including festivals, school
-			assemblies, staff training days, university lectures, conference keynotes,
-			and more.
-		</p>
 	</section>
-	<h3 class="flex items-center justify-center rounded-xl bg-amber-100 px-12 py-3 font-serif text-xl font-bold text-balance text-zinc-900">
-		<span class="relative -top-4 text-4xl">
-			<Walking className="relative top-4 block text-4xl text-amber-600" />
-			<div>🍮</div>
-		</span>
-		Walking on Custard: A talk for anxious humans (and others too!)
-	</h3>
-	<p>
-		After{' '}
-		<a
-			href={`${import.meta.env.BASE_URL}anxiety`}
-			class="text-lg text-red-700 underline hover:text-red-500"
-		>
-			years with anxiety
-		</a>
-		, I realised that it was surprisingly helpful to think about custard. Who
-		knew?!
-	</p>
-	<p>
-		I've turned my experiences into an amusing talk which explores difficult
-		times through <strong>funny stories</strong> and{' '}
-		<strong>practical tips</strong> for emotional management.
-	</p>
 
-	<div class="mx-auto max-w-2xl overflow-hidden rounded-2xl bg-red-100 p-3">
-		<div class="px-4 py-3 text-center">
-			<Youtube className="inline text-xl text-red-500" /> I gave a short (14
-			minute) version of this talk at TEDx Leamington Spa.
-			<a
-				class="text-blue-500 hover:text-blue-700"
-				href="https://bit.ly/custardTED"
-			>
-				Click here to watch it!
+	<section aria-labelledby="custard-talk" class="space-y-4">
+		<h2 id="custard-talk" class="section-title">
+			Walking on Custard: A talk for anxious humans (and others too!)
+		</h2>
+		<p>
+			After{' '}
+			<a href={`${base}anxiety`} class="text-link">
+				years with anxiety
 			</a>
+			, I realised that it was surprisingly helpful to think about custard. Who
+			knew?!
+		</p>
+		<p>
+			I've turned my experiences into an amusing talk which explores difficult
+			times through funny stories and practical tips for emotional management.
+		</p>
+		<p>
+			I gave a short (14 minute) version of this talk at TEDx Leamington Spa.
+			Over {TED_TALK_VIEWS.toLocaleString()} people have watched it! 😮
+		</p>
+		<div class="overflow-hidden rounded-2xl">
+			<YouTubeEmbed id={'bM06o26PCDQ'} />
 		</div>
+		<Quote
+			cite={quotes_highlighted[0].cite}
+			quote={quotes_highlighted[0].quote}
+		/>
+	</section>
 
-		<YouTubeEmbed id={'bM06o26PCDQ'} />
-		<div class="px-4 py-3 text-center text-sm">
-			Over{' '}
-			<span class="text-lg font-bold text-red-500">
-				{TED_TALK_VIEWS.toLocaleString()}
-			</span>{' '}
-			people have watched this TED talk! 😮
-		</div>
-	</div>
-	<div class="flex w-full justify-center">
-		<a href={`${import.meta.env.BASE_URL}contact`} class="button-link">
-			click here to enquire about availability
-		</a>
-	</div>
-
-	<Quote
-		cite={quotes_highlighted[0].cite}
-		quote={quotes_highlighted[0].quote}
-	/>
-
-	<div class="flex flex-col items-center justify-between space-x-3 md:flex-row">
+	<section aria-labelledby="businesses">
+		<h2 id="businesses" class="section-title mb-4">
+			Businesses say:
+		</h2>
 		<Image
 			src={ebrdImage}
 			alt="Neil Hughes speaking at the EBRD"
-			width={400}
-			class="w-1/2 md:w-full"
+			width={1700}
+			class="mb-5 aspect-[2/1] w-full rounded-2xl object-cover object-[center_15%]"
 		/>
-		<h3 class="w-full py-3 text-left text-4xl font-bold md:pl-6">
-			<span class="text-blue-700">
-				<MultiBubble className="inline" /> Businesses
-			</span>{' '}
-			say:
-		</h3>
-	</div>
+		<Quotes quotes={quotes_businesses} />
+	</section>
 
-	{quotes_businesses.map((q) => (
-		<Quote quote={q.quote} cite={q.cite} />
-	))}
+	<section aria-labelledby="schools">
+		<h2 id="schools" class="section-title mb-4">
+			Schools say:
+		</h2>
+		<Quotes quotes={quotes_schools.filter((q) => q.featured)} />
+	</section>
 
-	<div class="flex flex-col-reverse items-center justify-between space-x-3 md:flex-row">
-		<h3 class="w-full py-3 pr-4 text-center text-xl font-bold md:text-right lg:text-4xl">
-			<span class="text-blue-700">
-				<MultiBubble className="inline" /> Schools
-			</span>{' '}
-			say:
-		</h3>
-		<Image
-			src={tedImage}
-			alt="Neil Hughes speaking at TEDx Leamington Spa"
-			width={400}
-			class="w-1/2 md:w-full"
-		/>
-	</div>
-
-	{quotes_schools.map((q) => (
-		<Quote quote={q.quote} cite={q.cite} />
-	))}
-</div>
-
-<div class="mt-16 rounded-2xl bg-amber-200 py-5 text-center font-serif text-xl font-bold lg:text-3xl">
-	Need a speaker?
-</div>
-<div class="space-y-9">
-	<p class="mt-6 text-center text-lg lg:text-xl">
-		Contact <strong>neil@walkingoncustard.com</strong> or{' '}
-		<a
-			href={`${import.meta.env.BASE_URL}contact`}
-			class="button-link mt-3 md:ml-2"
-		>
+	<section
+		aria-labelledby="need-a-speaker"
+		class="space-y-4 rounded-2xl bg-amber-100 p-6 md:p-8"
+	>
+		<h2 id="need-a-speaker" class="section-title">
+			Need a speaker?
+		</h2>
+		<p>
+			Contact <strong>neil@walkingoncustard.com</strong> or ask for a quote
+			below. I try to accommodate all budgets as flexibly as I can.
+		</p>
+		<p>
+			I'm currently based in the northwest of England, but I regularly travel
+			all over the UK (and further, if required).
+		</p>
+		<a href={`${base}contact`} class="button-link">
 			click here to ask for a quote
 		</a>
-	</p>
-
-	<p class="text-center">
-		I&apos;m currently based in the{' '}
-		<strong class="text-lg text-red-700 xl:text-xl">
-			northwest of England
-		</strong>
-		, but I{' '}
-		<strong class="text-lg text-blue-700 xl:text-xl">regularly travel</strong>{' '}
-		all over the UK (and further, if required).
-	</p>
-	<div class="space-y-3 rounded-2xl bg-red-100 px-6 py-5 sm:px-10">
-		<Heart className="inline text-2xl text-red-700" />
-		Thanks to the generosity of clients who are able to pay more, a{' '}
-		<strong class="text-purple-500">
-			limited number of free events are available
-		</strong>
-		, with priority given to state schools and charities. If you think you might
-		qualify for a free event then please ask!
-		<div>
-			Either way, please get in touch—I try to accommodate all budgets as
-			flexibly as I can.
-		</div>
-	</div>
+	</section>
 </div>

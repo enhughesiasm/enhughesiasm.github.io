@@ -1,45 +1,30 @@
 ---
-import sblCover from '../assets/images/sblCover.jpg';
-import wocCover from '../assets/images/wocCover.jpg';
+import BookDoodle from '../components/books/BookDoodle.astro';
 import Book from '../components/books/Book.astro';
-import { BookStack } from 'iconoir-react';
+import PageHeader from '../components/shared/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LayoutPage from '../layouts/Layout_Page.astro';
+import HomeLayout from '../layouts/Home_Layout.astro';
 import { SEO } from 'astro-seo';
 ---
 
 <BaseLayout>
 	<Fragment slot="seo">
-		<SEO title={'Books by Neil Hughes - Walking on Custard'} />
+		<SEO
+			title="Books by Neil Hughes - Walking on Custard"
+			description="Books by Neil Hughes: Walking on Custard, a funny guide to life with anxiety, and The Shop Before Life, a novel."
+		/>
 	</Fragment>
-	<LayoutPage>
-		<header
-			transition:name="page-title"
-			class="rounded-2xl bg-yellow-200 px-6 py-8 text-center font-serif text-zinc-900"
-		>
-			<div class="inline-flex items-center text-3xl font-bold">
-				<BookStack className="inline" /> Books
-			</div>
-			<div class="text-zinc-700">by Neil Hughes</div>
-		</header>
-		<div class="mt-8 space-y-6">
-			<Book
-				coverImg={wocCover}
-				linkUrl={`${import.meta.env.BASE_URL}books/walking-on-custard`}
-				title="Walking on Custard"
-				blurb="a funny guide to life with anxiety"
-				sampleUrl="https://gallery.mailchimp.com/f16d438b230e1f3c54ecd5adc/files/Walking_on_Custard_the_Meaning_of_Life_Sample_01.pdf"
-				buttonText="find out how custard helps with anxiety"
-			/>
-
-			<Book
-				coverImg={sblCover}
-				title="The Shop Before Life"
-				linkUrl={`${import.meta.env.BASE_URL}books/shop-before-life`}
-				blurb="before being born, each person must choose who to become"
-				sampleUrl="https://gallery.mailchimp.com/f16d438b230e1f3c54ecd5adc/files/a6f251c6-b056-4ed4-96bc-51be718be470/Shop_Before_Life_Sample.pdf"
-				buttonText="explore the Shop Before Life"
-			/>
-		</div>
-	</LayoutPage>
+	<HomeLayout>
+		<PageHeader title="Books" subtitle="by Neil Hughes">
+			<BookDoodle />
+		</PageHeader>
+		<Book
+			book="walking-on-custard"
+			sampleUrl="https://gallery.mailchimp.com/f16d438b230e1f3c54ecd5adc/files/Walking_on_Custard_the_Meaning_of_Life_Sample_01.pdf"
+		/>
+		<Book
+			book="shop-before-life"
+			sampleUrl="https://gallery.mailchimp.com/f16d438b230e1f3c54ecd5adc/files/a6f251c6-b056-4ed4-96bc-51be718be470/Shop_Before_Life_Sample.pdf"
+		/>
+	</HomeLayout>
 </BaseLayout>

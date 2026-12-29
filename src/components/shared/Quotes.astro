@@ -1,0 +1,27 @@
+---
+import Quote, { type QuoteData } from './Quote.astro';
+
+interface Props {
+	quotes: QuoteData[];
+}
+
+const { quotes } = Astro.props;
+---
+
+<div class="overflow-hidden p-px">
+	<div class="quotes">
+		{quotes.map((q) => (
+			<div class="break-inside-avoid pb-5">
+				<Quote quote={q.quote} cite={q.cite} />
+			</div>
+		))}
+	</div>
+</div>
+
+<style>
+	.quotes {
+		columns: 20rem 2;
+		column-gap: 1.25rem;
+		margin-bottom: -1.25rem;
+	}
+</style>
